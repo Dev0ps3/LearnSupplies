@@ -1,0 +1,32 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:LearnSupplies.ViewModels"
+             xmlns:models="clr-namespace:LearnSupplies.Models"
+             x:Class="LearnSupplies.Views.CategoryManagementPage"
+             x:DataType="vm:CategoryViewModel"
+             Title="Manage Categories">
+
+    <Grid RowDefinitions="Auto, *" Padding="20" RowSpacing="20">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="Add New Category" FontAttributes="Bold" FontSize="18"/>
+            <Entry Placeholder="e.g., Stationery, Uniforms, Books" 
+                   Text="{Binding CategoryName}" />
+            <Button Text="Save Category" 
+                    Command="{Binding AddCategoryCommand}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Categories}">
+            <CollectionView.Header>
+                <Label Text="Existing Categories" Margin="0,10" FontAttributes="Bold" />
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Category">
+                    <Frame Margin="0,5" Padding="10">
+                        <Label Text="{Binding Name}" VerticalOptions="Center" />
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,34 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LearnSupplies.Views.AdminPage"
+             Title="Admin Control Center">
+
+    <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center">
+
+        <Label Text="Store Management" 
+               FontSize="28" 
+               HorizontalOptions="Center" 
+               FontAttributes="Bold" 
+               TextColor="#2196F3"/>
+
+        <Button Text="Manage Categories (Node E)"
+                HeightRequest="60"
+                Command="{Binding NavigateToCategoriesCommand}" />
+
+        <Button Text="Manage Products (Node F)"
+                HeightRequest="60"
+                Command="{Binding NavigateToProductsCommand}" />
+
+        <Button Text="View Reports (Node G)"
+                HeightRequest="60"
+                Command="{Binding NavigateToReportsCommand}" 
+                BackgroundColor="Gray" />
+
+        <Button Text="Logout"
+        Command="{Binding LogoutCommand}"
+        BackgroundColor="#F44336"
+        TextColor="White"
+        Margin="0,20,0,0" />
+
+    </VerticalStackLayout>
+</ContentPage>

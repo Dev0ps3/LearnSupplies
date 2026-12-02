@@ -1,0 +1,34 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:LearnSupplies.ViewModels"
+             x:Class="LearnSupplies.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="Learn Supplies Login">
+
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+        <Image Source="logo.png" HeightRequest="100" HorizontalOptions="Center" />
+
+        <Label Text="Welcome to Learn Supplies" 
+               FontSize="24" 
+               HorizontalOptions="Center" 
+               FontAttributes="Bold"
+               HorizontalTextAlignment="Center"/>
+
+        <Entry Placeholder="Username (admin or staff)" 
+               Text="{Binding Username}" />
+
+        <Entry Placeholder="Password" 
+               IsPassword="True" 
+               Text="{Binding Password}" />
+
+        <Button Text="Login" 
+                Command="{Binding LoginCommand}"
+                BackgroundColor="#2196F3" 
+                TextColor="White" />
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                           HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+</ContentPage>
